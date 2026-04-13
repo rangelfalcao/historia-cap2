@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulado de História — Cap. 2 | Pré-História</title>
+<style>
+  :root {
+    --marrom: #8B6347;
+    --ocre: #A07850;
+    --bege: #EDE0CC;
+    --vermelho-pedra: #C4846A;
+    --verde-musgo: #6B8F71;
+    --marrom-escuro: #5C4033;
+    --dourado: #B5956A;
+    --creme: #FAF6EF;
+    --cinza-pedra: #8C8278;
+    --verde-salvia: #7A9E7E;
+    --areia: #D4C4A8;
+    --texto: #3D3530;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Georgia', serif;
+    background: linear-gradient(160deg, #EDE8DF 0%, #D8CEBC 40%, #C8D4BC 100%);
+    min-height: 100vh;
+    color: var(--texto);
+  }
+
+  /* ========== TELA INICIAL ========== */
+  #tela-inicio {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+  }
+
+  .titulo-principal {
+    font-size: 2.4em;
+    color: var(--marrom-escuro);
+    text-align: center;
+    text-shadow: 1px 2px 6px rgba(92,64,51,0.18);
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    font-family: 'Georgia', serif;
+  }
+
+  .subtitulo {
+    font-size: 1.1em;
+    color: var(--cinza-pedra);
+    text-align: center;
+    margin-bottom: 30px;
+    letter-spacing: 1px;
+  }
+
+  .cards-info {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .card-info {
+    background: rgba(255,255,255,0.65);
+    border: 2px solid var(--areia);
+    border-radius: 14px;
+    padding: 16px 24px;
+    text-align: center;
+    color: var(--texto);
+    min-width: 110px;
+    backdrop-filter: blur(4px);
+    box-shadow: 0 3px 10px rgba(92,64,51,0.12);
+  }
+
+  .card-info .icon { font-size: 2em; margin-bottom: 6px; }
+  .card-info .valor { font-size: 1.5em; font-weight: bold; color: var(--marrom); }
+  .card-info .label { font-size: 0.8em; color: var(--cinza-pedra); }
+
+  .video-destaque {
+    background: rgba(255,255,255,0.65);
+    border: 2px solid var(--areia);
+    border-radius: 16px;
+    padding: 20px 28px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    max-width: 520px;
+    width: 100%;
+    margin-bottom: 28px;
+    box-shadow: 0 4px 16px rgba(92,64,51,0.13);
+    backdrop-filter: blur(6px);
+  }
+
+  .video-icon { font-size: 2.8em; }
+
+  .video-destaque div { color: var(--texto); font-size: 0.95em; line-height: 1.6; }
+
+  .btn-video {
+    display: inline-block;
+    margin-top: 8px;
+    background: linear-gradient(135deg, #c0392b, #e74c3c);
+    color: #fff;
+    padding: 8px 18px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.9em;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .btn-video:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.4);
+  }
+
+  .btn-iniciar {
+    background: linear-gradient(135deg, var(--verde-musgo), var(--verde-salvia));
+    color: #fff;
+    border: none;
+    padding: 18px 48px;
+    font-size: 1.3em;
+    font-family: 'Georgia', serif;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 5px 18px rgba(107,143,113,0.4), inset 0 1px 0 rgba(255,255,255,0.25);
+    transition: transform 0.2s, box-shadow 0.2s;
+    letter-spacing: 1px;
+  }
+
+  .btn-iniciar:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 26px rgba(107,143,113,0.55);
+  }
+
+  /* ========== TELA QUIZ ========== */
+  #tela-quiz {
+    display: none;
+    min-height: 100vh;
+    padding: 16px;
+  }
+
+  .quiz-header {
+    background: rgba(255,255,255,0.72);
+    border-radius: 16px;
+    padding: 14px 20px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    border: 1px solid var(--areia);
+    backdrop-filter: blur(4px);
+    box-shadow: 0 2px 10px rgba(92,64,51,0.09);
+  }
+
+  .quiz-titulo {
+    color: var(--marrom);
+    font-size: 1em;
+    font-weight: bold;
+  }
+
+  .timer {
+    background: rgba(255,255,255,0.75);
+    color: var(--marrom-escuro);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 1.1em;
+    font-weight: bold;
+    border: 1px solid var(--areia);
+    min-width: 90px;
+    text-align: center;
+    transition: background 0.3s, color 0.3s;
+  }
+
+  .timer.aviso { background: rgba(200,155,80,0.35); color: #7a4e10; border-color: var(--ocre); }
+  .timer.perigo { background: rgba(196,132,106,0.4); color: #7a2010; border-color: var(--vermelho-pedra); animation: piscar 1s infinite; }
+
+  @keyframes piscar { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+  .progresso-container {
+    width: 100%;
+    background: rgba(255,255,255,0.72);
+    border-radius: 16px;
+    padding: 10px 18px;
+    margin-bottom: 16px;
+    border: 1px solid var(--areia);
+    box-shadow: 0 2px 10px rgba(92,64,51,0.09);
+  }
+
+  .progresso-label {
+    color: var(--cinza-pedra);
+    font-size: 0.85em;
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .barra-externa {
+    background: rgba(0,0,0,0.08);
+    border-radius: 10px;
+    height: 14px;
+    overflow: hidden;
+    border: 1px solid var(--areia);
+    position: relative;
+  }
+
+  .barra-interna {
+    height: 100%;
+    background: linear-gradient(90deg, var(--verde-musgo) 0%, var(--verde-salvia) 60%, #a8d5a2 100%);
+    border-radius: 10px;
+    transition: width 0.5s ease;
+    position: relative;
+  }
+
+  .barra-interna::after {
+    content: '';
+    position: absolute;
+    top: 2px; left: 6px; right: 6px;
+    height: 4px;
+    background: rgba(255,255,255,0.25);
+    border-radius: 3px;
+  }
+
+  .card-questao {
+    background: rgba(255,255,255,0.78);
+    border-radius: 20px;
+    padding: 28px;
+    margin-bottom: 16px;
+    box-shadow: 0 5px 20px rgba(92,64,51,0.14);
+    border: 2px solid var(--areia);
+    max-width: 750px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .numero-questao {
+    font-size: 0.82em;
+    color: var(--cinza-pedra);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .tipo-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 0.72em;
+    font-weight: bold;
+    margin-left: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .badge-multiple { background: rgba(139,69,19,0.15); color: var(--marrom); border: 1px solid var(--marrom); }
+  .badge-truefalse { background: rgba(85,107,47,0.15); color: var(--verde-musgo); border: 1px solid var(--verde-musgo); }
+  .badge-fillinblank { background: rgba(201,149,43,0.15); color: #8B6914; border: 1px solid #8B6914; }
+
+  .texto-questao {
+    font-size: 1.08em;
+    color: #2c1a0e;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    font-family: 'Georgia', serif;
+  }
+
+  /* Múltipla escolha */
+  .opcoes { display: flex; flex-direction: column; gap: 10px; }
+
+  .opcao-btn {
+    background: rgba(255,255,255,0.65);
+    border: 2px solid var(--areia);
+    border-radius: 12px;
+    padding: 13px 18px;
+    text-align: left;
+    cursor: pointer;
+    font-size: 0.98em;
+    font-family: 'Georgia', serif;
+    color: var(--texto);
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .opcao-btn:hover:not(:disabled) {
+    background: rgba(122,158,126,0.15);
+    border-color: var(--verde-salvia);
+    transform: translateX(4px);
+  }
+
+  .opcao-btn.correta {
+    background: linear-gradient(135deg, rgba(107,143,113,0.22), rgba(122,158,126,0.12));
+    border-color: var(--verde-musgo);
+    color: #2d4a30;
+  }
+
+  .opcao-btn.errada {
+    background: linear-gradient(135deg, rgba(196,132,106,0.2), rgba(196,132,106,0.1));
+    border-color: var(--vermelho-pedra);
+    color: #7a3a20;
+  }
+
+  .opcao-btn.selecionada-errada {
+    background: linear-gradient(135deg, rgba(196,132,106,0.28), rgba(160,120,90,0.15));
+    border-color: var(--vermelho-pedra);
+  }
+
+  .letra-opcao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--ocre);
+    color: #fff;
+    font-weight: bold;
+    font-size: 0.85em;
+    flex-shrink: 0;
+    font-family: Arial, sans-serif;
+  }
+
+  .opcao-btn.correta .letra-opcao { background: var(--verde-musgo); }
+  .opcao-btn.errada .letra-opcao { background: var(--vermelho-pedra); }
+
+  /* Verdadeiro/Falso */
+  .vf-container { display: flex; gap: 16px; }
+
+  .vf-btn {
+    flex: 1;
+    padding: 18px;
+    border-radius: 14px;
+    border: 2px solid var(--areia);
+    background: rgba(255,255,255,0.65);
+    cursor: pointer;
+    font-size: 1.1em;
+    font-family: 'Georgia', serif;
+    font-weight: bold;
+    color: var(--texto);
+    transition: all 0.2s;
+    text-align: center;
+  }
+
+  .vf-btn:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(92,64,51,0.15);
+  }
+
+  .vf-btn.verdadeiro-btn:hover:not(:disabled) {
+    border-color: var(--verde-musgo);
+    background: rgba(107,143,113,0.15);
+  }
+
+  .vf-btn.falso-btn:hover:not(:disabled) {
+    border-color: var(--vermelho-pedra);
+    background: rgba(196,132,106,0.12);
+  }
+
+  .vf-btn.correta { background: rgba(107,143,113,0.22); border-color: var(--verde-musgo); color: #2d4a30; }
+  .vf-btn.errada { background: rgba(196,132,106,0.22); border-color: var(--vermelho-pedra); color: #7a3a20; }
+
+  /* Completar lacuna */
+  .fillin-container { display: flex; flex-direction: column; gap: 12px; }
+
+  .fillin-input {
+    padding: 12px 18px;
+    border: 2px solid var(--areia);
+    border-radius: 12px;
+    font-size: 1.05em;
+    font-family: 'Georgia', serif;
+    background: rgba(255,255,255,0.75);
+    color: var(--texto);
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+  }
+
+  .fillin-input:focus { border-color: var(--verde-salvia); background: rgba(255,255,255,0.95); }
+  .fillin-input.correta { border-color: var(--verde-musgo); background: rgba(107,143,113,0.1); }
+  .fillin-input.errada { border-color: var(--vermelho-pedra); background: rgba(196,132,106,0.08); }
+
+  .btn-confirmar {
+    background: linear-gradient(135deg, var(--marrom), var(--ocre));
+    color: #fff;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 1em;
+    font-family: 'Georgia', serif;
+    font-weight: bold;
+    transition: transform 0.2s, box-shadow 0.2s;
+    align-self: flex-start;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  }
+
+  .btn-confirmar:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+  }
+
+  .btn-confirmar:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* Feedback */
+  .feedback {
+    display: none;
+    margin-top: 16px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    font-size: 0.95em;
+    line-height: 1.5;
+    animation: aparecer 0.4s ease;
+  }
+
+  @keyframes aparecer {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .feedback.acerto {
+    background: linear-gradient(135deg, rgba(107,143,113,0.18), rgba(122,158,126,0.1));
+    border: 2px solid var(--verde-musgo);
+    color: #2d4a30;
+  }
+
+  .feedback.erro {
+    background: linear-gradient(135deg, rgba(196,132,106,0.18), rgba(160,120,90,0.1));
+    border: 2px solid var(--vermelho-pedra);
+    color: #7a3a20;
+  }
+
+  @keyframes descoberta {
+    0% { transform: scale(1); }
+    30% { transform: scale(1.05); }
+    60% { transform: scale(0.97); }
+    100% { transform: scale(1); }
+  }
+
+  .card-questao.acertou { animation: descoberta 0.5s ease; }
+
+  /* Navegação */
+  .nav-questoes {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 750px;
+    margin: 0 auto;
+    gap: 12px;
+  }
+
+  .btn-nav {
+    background: rgba(255,255,255,0.72);
+    color: var(--marrom);
+    border: 2px solid var(--areia);
+    padding: 12px 24px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 1em;
+    font-family: 'Georgia', serif;
+    transition: all 0.2s;
+    box-shadow: 0 2px 8px rgba(92,64,51,0.1);
+  }
+
+  .btn-nav:hover:not(:disabled) {
+    background: rgba(122,158,126,0.2);
+    border-color: var(--verde-salvia);
+    color: var(--marrom-escuro);
+    transform: translateY(-2px);
+  }
+
+  .btn-nav:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  /* ========== TELA RESULTADO ========== */
+  #tela-resultado {
+    display: none;
+    min-height: 100vh;
+    padding: 24px 16px;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .card-resultado {
+    background: rgba(255,255,255,0.8);
+    border-radius: 24px;
+    padding: 36px 40px;
+    max-width: 560px;
+    width: 100%;
+    text-align: center;
+    border: 2px solid var(--areia);
+    box-shadow: 0 8px 32px rgba(92,64,51,0.18);
+  }
+
+  .resultado-emoji { font-size: 4em; margin-bottom: 10px; }
+  .resultado-titulo { font-size: 1.8em; color: var(--marrom); margin-bottom: 6px; font-family: 'Georgia', serif; }
+  .resultado-estrelas { font-size: 2em; margin-bottom: 16px; letter-spacing: 4px; }
+
+  .resultado-score {
+    font-size: 2.5em;
+    color: var(--marrom);
+    font-weight: bold;
+    margin-bottom: 4px;
+  }
+
+  .resultado-pct {
+    font-size: 1.1em;
+    color: var(--cinza-pedra);
+    margin-bottom: 18px;
+  }
+
+  .box-nota {
+    padding: 16px 32px;
+    border-radius: 16px;
+    margin: 0 auto 20px;
+    display: inline-block;
+    min-width: 160px;
+  }
+
+  .box-nota.verde { background: rgba(107,143,113,0.18); border: 2px solid var(--verde-musgo); color: #2d4a30; }
+  .box-nota.amarelo { background: rgba(160,120,80,0.15); border: 2px solid var(--ocre); color: #5a3e10; }
+  .box-nota.vermelho { background: rgba(196,132,106,0.18); border: 2px solid var(--vermelho-pedra); color: #7a3a20; }
+
+  .box-nota .label-nota { font-size: 0.85em; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+  .box-nota .valor-nota { font-size: 2.8em; font-weight: bold; }
+
+  .resultado-mensagem {
+    font-size: 1em;
+    color: var(--texto);
+    line-height: 1.6;
+    margin-bottom: 24px;
+    background: rgba(212,196,168,0.18);
+    padding: 14px 18px;
+    border-radius: 12px;
+    border: 1px solid var(--areia);
+  }
+
+  .btn-reiniciar {
+    background: linear-gradient(135deg, var(--verde-musgo), var(--verde-salvia));
+    color: #fff;
+    border: none;
+    padding: 16px 40px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 1.15em;
+    font-family: 'Georgia', serif;
+    font-weight: bold;
+    box-shadow: 0 5px 18px rgba(107,143,113,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .btn-reiniciar:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 26px rgba(107,143,113,0.55);
+  }
+
+  /* Responsivo */
+  @media (max-width: 500px) {
+    .titulo-principal { font-size: 1.6em; }
+    .cards-info { gap: 10px; }
+    .card-info { min-width: 85px; padding: 12px 14px; }
+    .video-destaque { flex-direction: column; text-align: center; }
+    .card-questao { padding: 18px 14px; }
+    .vf-container { flex-direction: column; }
+    .card-resultado { padding: 24px 18px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ TELA INICIAL ============ -->
+<div id="tela-inicio">
+  <div class="titulo-principal">🦣 Simulado de História — Cap. 2</div>
+  <div class="subtitulo">Pré-História: da Pedra Lascada à Idade dos Metais</div>
+
+  <div class="cards-info">
+    <div class="card-info">
+      <div class="icon">🪨</div>
+      <div class="valor">30</div>
+      <div class="label">Perguntas</div>
+    </div>
+    <div class="card-info">
+      <div class="icon">⏳</div>
+      <div class="valor">60</div>
+      <div class="label">Minutos</div>
+    </div>
+    <div class="card-info">
+      <div class="icon">🏆</div>
+      <div class="valor">0–10</div>
+      <div class="label">Nota</div>
+    </div>
+  </div>
+
+  <div class="video-destaque">
+    <div class="video-icon">▶️</div>
+    <div>
+      <strong>Assista antes de começar!</strong><br>
+      Canal: <strong>Play na Prova</strong><br>
+      <a href="LINK_VIDEO_YOUTUBE" target="_blank" class="btn-video">🎬 Assistir ao Vídeo no YouTube</a>
+    </div>
+  </div>
+
+  <button class="btn-iniciar" onclick="iniciarQuiz()">🚀 Começar o Simulado!</button>
+</div>
+
+<!-- ============ TELA QUIZ ============ -->
+<div id="tela-quiz">
+  <div class="quiz-header">
+    <div class="quiz-titulo">🦣 História Cap. 2 — Pré-História</div>
+    <div class="timer" id="timer">60:00</div>
+  </div>
+
+  <div class="progresso-container">
+    <div class="progresso-label">
+      <span>⛏️ Escavação do conhecimento</span>
+      <span id="progresso-texto">0 / 30</span>
+    </div>
+    <div class="barra-externa">
+      <div class="barra-interna" id="barra-progresso" style="width:0%"></div>
+    </div>
+  </div>
+
+  <div class="card-questao" id="card-questao">
+    <div class="numero-questao" id="numero-questao"></div>
+    <div class="texto-questao" id="texto-questao"></div>
+    <div id="area-resposta"></div>
+    <div class="feedback" id="feedback"></div>
+  </div>
+
+  <div class="nav-questoes">
+    <button class="btn-nav" id="btn-anterior" onclick="navegarQuestao(-1)">◀ Anterior</button>
+    <button class="btn-nav" id="btn-proximo" onclick="navegarQuestao(1)" disabled>Próxima ▶</button>
+  </div>
+</div>
+
+<!-- ============ TELA RESULTADO ============ -->
+<div id="tela-resultado" style="display:none; flex-direction:column; align-items:center; justify-content:center; min-height:100vh; padding:24px 16px;">
+  <div class="card-resultado">
+    <div class="resultado-emoji" id="res-emoji"></div>
+    <div class="resultado-titulo" id="res-titulo"></div>
+    <div class="resultado-estrelas" id="res-estrelas"></div>
+    <div class="resultado-score" id="res-score"></div>
+    <div class="resultado-pct" id="res-pct"></div>
+    <div class="box-nota" id="box-nota">
+      <div class="label-nota">Sua Nota</div>
+      <div class="valor-nota" id="res-nota"></div>
+    </div>
+    <div class="resultado-mensagem" id="res-mensagem"></div>
+    <button class="btn-reiniciar" onclick="reiniciar()">🔄 Tentar Novamente</button>
+  </div>
+</div>
+
+<script>
+// ============================================================
+//  BANCO DE 120 QUESTÕES
+// ============================================================
+const banco = [
+
+  // ===== MÚLTIPLA ESCOLHA (60) =====
+
+  // Conservação de alimentos
+  {type:'multiple', question:'O que a desidratação faz com o alimento para conservá-lo?', options:['Adiciona água ao alimento','Remove a água do alimento','Congela o alimento','Adiciona sal ao alimento'], correct:1, explanation:'A desidratação remove a água do alimento, o que faz ele durar muito mais tempo!'},
+  {type:'multiple', question:'Qual é um exemplo de alimento desidratado?', options:['Salmão congelado','Pão fresco','Uva-passa','Leite fervido'], correct:2, explanation:'A uva-passa é uma uva desidratada — a água foi retirada para conservá-la por mais tempo!'},
+  {type:'multiple', question:'O congelamento conserva o alimento porque:', options:['Remove toda a água','Aquece o alimento','Diminui a temperatura e congela a água do alimento','Adiciona sal e vinagre'], correct:2, explanation:'O congelamento abaixa a temperatura e faz a água do alimento virar gelo, conservando-o por mais tempo!'},
+  {type:'multiple', question:'Qual é um exemplo de alimento conservado por congelamento?', options:['Uva-passa','Salmão congelado','Carne seca','Banana-passa'], correct:1, explanation:'O salmão congelado é um ótimo exemplo de conservação pelo frio!'},
+
+  // Paleolítico
+  {type:'multiple', question:'O Período Paleolítico também é chamado de:', options:['Idade dos Metais','Idade da Pedra Polida','Idade da Pedra Lascada','Neolítico'], correct:2, explanation:'Paleolítico significa "Pedra Lascada" em grego — as ferramentas eram feitas lascando pedras!'},
+  {type:'multiple', question:'Há aproximadamente quantos anos começou o Período Paleolítico?', options:['10 mil anos atrás','500 mil anos atrás','2,5 milhões de anos atrás','100 anos atrás'], correct:2, explanation:'O Paleolítico começou há cerca de 2,5 milhões de anos — um tempo MUITO longo!'},
+  {type:'multiple', question:'Quando o Período Paleolítico terminou?', options:['Há 2,5 milhões de anos','Há 10 mil anos, com o desenvolvimento da agricultura','Há 100 mil anos','Há 5 mil anos'], correct:1, explanation:'O Paleolítico terminou há cerca de 10 mil anos, quando os humanos começaram a cultivar alimentos!'},
+  {type:'multiple', question:'Como eram chamados os grupos de hominídeos do Paleolítico?', options:['Agricultores-criadores','Caçadores-coletores','Guerreiros-construtores','Pescadores-navegadores'], correct:1, explanation:'Eles caçavam animais, pescavam e coletavam plantas — por isso são chamados caçadores-coletores!'},
+  {type:'multiple', question:'Quais materiais os hominídeos do Paleolítico usavam para fazer ferramentas?', options:['Ferro, ouro e prata','Pedra lascada, ossos e madeira','Bronze e cobre','Cerâmica e vidro'], correct:1, explanation:'No Paleolítico as ferramentas eram feitas de pedra lascada, ossos e madeira!'},
+  {type:'multiple', question:'Para que serviam as ferramentas do Paleolítico?', options:['Construir casas de tijolos','Fazer roupas de algodão','Cortar, cavar e preparar a caça','Cultivar trigo e cevada'], correct:2, explanation:'Com pedras, ossos e madeira eles cortavam, cavavam e preparavam os animais caçados!'},
+  {type:'multiple', question:'Há quanto tempo o fogo era usado pelos hominídeos?', options:['Há 500 anos','Há 10 mil anos','Há mais de 1,8 milhão de anos','Há 50 mil anos'], correct:2, explanation:'Os hominídeos usavam o fogo há mais de 1,8 milhão de anos — um hábito muito, muito antigo!'},
+  {type:'multiple', question:'Como o fogo ocorria naturalmente nos tempos pré-históricos?', options:['Por vulcões e terremotos','Por raios','Por espelhos e sol','Por fricção entre animais'], correct:1, explanation:'Antes de aprender a fazer fogo, os hominídeos só o encontravam quando um raio atingia árvores ou arbustos!'},
+  {type:'multiple', question:'Como os hominídeos aprenderam a produzir fogo?', options:['Usando metais derretidos','Soprando muito forte','Esfregando pedras ou gravetos','Com eletricidade estática'], correct:2, explanation:'Eles descobriram que esfregando pedras ou gravetos podiam criar faíscas e acender o fogo!'},
+  {type:'multiple', question:'Para que o fogo NÃO era usado no Paleolítico?', options:['Aquecer o corpo','Cozinhar alimentos','Enviar mensagens escritas','Iluminar cavernas'], correct:2, explanation:'O fogo servia para aquecer, cozinhar, proteger e iluminar — mas não para escrever mensagens, pois ainda não havia escrita!'},
+  {type:'multiple', question:'O que os hominídeos faziam com objetos de cerâmica?', options:['Guardavam pinturas rupestres','Cozinhavam alimentos nas fogueiras','Construíam casas','Caçavam animais'], correct:1, explanation:'Com cerâmica conseguiram fazer vasilhas para cozinhar alimentos diretamente nas fogueiras!'},
+  {type:'multiple', question:'Como os hominídeos do Paleolítico eram em relação ao lugar onde viviam?', options:['Sedentários','Nômades','Só viviam em cidades','Só viviam em florestas'], correct:1, explanation:'Eram nômades — mudavam de lugar quando os recursos, como alimentos e água, se esgotavam!'},
+  {type:'multiple', question:'Por que os hominídeos mudavam de lugar no Paleolítico?', options:['Por prazer de viajar','Porque construíam casas novas','Quando os recursos do local acabavam','Para fugir da chuva'], correct:2, explanation:'Quando os animais e plantas de um local acabavam, precisavam ir a outro lugar para sobreviver!'},
+  {type:'multiple', question:'Em que tipos de abrigo os hominídeos do Paleolítico viviam?', options:['Castelos de pedra e tijolos','Cavernas, tendas de pele, cabanas de ossos e galhos','Casas de madeira com telhado','Arranha-céus de pedra'], correct:1, explanation:'Eles usavam o que a natureza oferecia: cavernas naturais, tendas feitas com peles e cabanas de ossos e galhos!'},
+  {type:'multiple', question:'Quanto um mamute media de altura?', options:['1 metro','2 metros','3 metros','5 metros'], correct:3, explanation:'Os mamutes eram gigantes! Chegavam a 5 metros de altura — muito maiores que os elefantes de hoje!'},
+  {type:'multiple', question:'Quanto um mamute pesava?', options:['500 kg','2 mil kg','6 mil kg','10 mil kg'], correct:2, explanation:'Um mamute podia pesar até 6 mil quilogramas — como vários carros juntos!'},
+  {type:'multiple', question:'Os mamutes são ancestrais de qual animal que existe hoje?', options:['Rinoceronte','Hipopótamo','Elefante','Girafa'], correct:2, explanation:'Os mamutes são os ancestrais dos elefantes modernos — parecidos, mas muito maiores e com pelos!'},
+  {type:'multiple', question:'Há quantos anos os mamutes se extinguiram?', options:['Há 100 anos','Há 1 mil anos','Há 4 mil anos','Há 10 mil anos'], correct:2, explanation:'Os mamutes se extinguiram há aproximadamente 4 mil anos — um tempo longo para nós, mas recente na história da Terra!'},
+  {type:'multiple', question:'Por que caçar animais grandes como mamutes exigia trabalho em grupo?', options:['Porque os animais eram amigos dos humanos','Porque um humano sozinho não conseguia dar conta de um animal tão enorme','Porque a lei obrigava','Porque eles gostavam de festas'], correct:1, explanation:'Um mamute ou bisão era muito grande e perigoso — só com muitas pessoas trabalhando juntas era possível caçá-los!'},
+  {type:'multiple', question:'Qual era a altura aproximada do bisão-da-estepe?', options:['50 cm','1 metro','2 metros','4 metros'], correct:2, explanation:'O bisão-da-estepe chegava a 2 metros de altura — um animal enorme e perigoso!'},
+  {type:'multiple', question:'O que são pinturas rupestres?', options:['Pinturas feitas em papel com tinta','Pinturas em telas de madeira','Registros deixados nas pedras e cavernas','Gravuras em metal'], correct:2, explanation:'As pinturas rupestres são desenhos feitos nas paredes de pedras e cavernas pelos nossos antepassados pré-históricos!'},
+  {type:'multiple', question:'O que é glaciação?', options:['Um vulcão em erupção','Um período de aquecimento extremo do planeta','Um resfriamento do planeta com gelo cobrindo continentes e oceanos','Uma chuva muito forte'], correct:2, explanation:'A glaciação foi um período em que o planeta ficou muito frio e camadas de gelo cobriam grande parte da Terra!'},
+  {type:'multiple', question:'O que os grupos fizeram durante a glaciação?', options:['Ficaram parados nas cavernas de gelo','Migraram para lugares mais quentes','Construíram casas de gelo','Pararam de caçar'], correct:1, explanation:'Para sobreviver ao frio extremo, os grupos migraram em busca de lugares mais quentes!'},
+  {type:'multiple', question:'A pele escura é uma adaptação melhor para quais regiões?', options:['Regiões frias e com pouca luz','Regiões ensolaradas e quentes','Regiões de neve','Regiões desertas frias'], correct:1, explanation:'A pele escura protege melhor contra o sol forte das regiões ensolaradas e quentes!'},
+  {type:'multiple', question:'A pele clara é uma adaptação melhor para quais regiões?', options:['Regiões muito quentes e úmidas','Regiões frias e com pouca luz solar','Regiões tropicais','Regiões de florestas quentes'], correct:1, explanation:'A pele clara ajuda a absorver mais a pouca luz solar disponível nas regiões frias!'},
+  {type:'multiple', question:'De onde vem a diversidade física dos humanos hoje?', options:['De experiências científicas modernas','Das adaptações ao ambiente passadas de geração em geração','De escolhas pessoais','De misturas com animais'], correct:1, explanation:'As diferentes características físicas surgiram de adaptações ao ambiente que foram passadas de pais para filhos ao longo de milhares de gerações!'},
+
+  // Neolítico
+  {type:'multiple', question:'O que os humanos observaram que deu início à agricultura?', options:['Que os animais comiam plantas','Que as sementes caídas no solo cresciam','Que a chuva fazia flores nascer','Que os rios traziam peixes'], correct:1, explanation:'Eles notaram que sementes que caíam no chão germinavam e cresciam — e então tiveram a ideia de plantar de propósito!'},
+  {type:'multiple', question:'Por que os humanos fixaram moradia perto de rios?', options:['Para pescar mais facilmente','Perceberam que o clima úmido dos rios favorecia o crescimento das plantas','Para se defender de inimigos','Para tomar banho todo dia'], correct:1, explanation:'Eles perceberam que a umidade perto dos rios ajudava as plantas a crescerem melhor!'},
+  {type:'multiple', question:'Quais cultivos são mencionados no período Neolítico?', options:['Milho, mandioca e café','Trigo, cevada, ervilha e arroz','Laranja, banana e uva','Batata, cenoura e tomate'], correct:1, explanation:'No Neolítico começaram a cultivar trigo, cevada, ervilha e arroz — alimentos que usamos até hoje!'},
+  {type:'multiple', question:'Quais animais os humanos passaram a criar no Neolítico?', options:['Leões, tigres e ursos','Peixes, golfinhos e baleias','Porcos, ovelhas e galinhas','Dinossauros e mamutes'], correct:2, explanation:'Com a domesticação de animais, passaram a criar porcos, ovelhas e galinhas para ter carne, lã e ovos!'},
+  {type:'multiple', question:'Por que os humanos deixaram de ser nômades com a agricultura?', options:['Porque ficaram preguiçosos','Porque as plantas e animais exigiam cuidados constantes no mesmo lugar','Porque construíram muros ao redor','Porque a lei proibiu o nomadismo'], correct:1, explanation:'Com plantações e animais para cuidar, não fazia mais sentido ficar se mudando — precisavam ficar no mesmo lugar!'},
+  {type:'multiple', question:'Como é chamada a grande mudança no modo de vida com o início da agricultura?', options:['Revolução Industrial','Revolução Francesa','Revolução Agrícola ou Neolítica','Revolução do Fogo'], correct:2, explanation:'A Revolução Agrícola (ou Neolítica) foi uma das maiores transformações na história da humanidade!'},
+  {type:'multiple', question:'Há aproximadamente quanto tempo começou o período Neolítico?', options:['Há 2,5 milhões de anos','Há 100 anos','Há 10 mil anos','Há 500 anos'], correct:2, explanation:'O Neolítico começou há cerca de 10 mil anos, quando os humanos começaram a plantar e criar animais!'},
+  {type:'multiple', question:'O que os humanos puderam fazer com a estabilidade proporcionada pela agricultura?', options:['Só descansar e dormir','Explorar novas ferramentas e tecnologias','Voltar a ser nômades','Pintar somente em cavernas'], correct:1, explanation:'Tendo comida garantida, puderam dedicar tempo para inventar novas ferramentas e desenvolver tecnologias!'},
+
+  // Idade dos Metais
+  {type:'multiple', question:'Qual foi o primeiro metal usado pelos humanos?', options:['Ferro','Bronze','Ouro','Cobre'], correct:3, explanation:'O cobre foi o primeiro metal que os humanos aprenderam a trabalhar, há mais de 6 mil anos!'},
+  {type:'multiple', question:'Como o cobre era moldado?', options:['Batendo com outra pedra ou derretendo em fôrma de pedra','Misturando com água e secando ao sol','Com máquinas elétricas','Cortando com ferro'], correct:0, explanation:'O cobre podia ser trabalhado batendo nele com pedras ou aquecendo até derreter e colocando em fôrmas!'},
+  {type:'multiple', question:'Há quantos anos existem evidências de ferramentas de cobre?', options:['Há 500 anos','Há mais de 6 mil anos','Há 10 mil anos','Há 2 mil anos'], correct:1, explanation:'Existem ferramentas de cobre com mais de 6 mil anos — uma das primeiras descobertas metalúrgicas da humanidade!'},
+  {type:'multiple', question:'O que é o bronze?', options:['Um tipo de pedra especial','Mistura de cobre e estanho','Mistura de ferro e ouro','Um metal encontrado em cavernas'], correct:1, explanation:'O bronze é uma liga metálica feita misturando cobre com estanho — mais resistente que o cobre puro!'},
+  {type:'multiple', question:'Por que o bronze era melhor que o cobre?', options:['Era mais barato','Era mais colorido','Era mais resistente','Era mais leve'], correct:2, explanation:'O bronze é mais duro e resistente que o cobre, sendo muito melhor para fazer armas e ferramentas!'},
+  {type:'multiple', question:'Em que objetos o bronze era usado?', options:['Vasos de flores e joias','Capacetes, lanças e machados','Barcos e velas','Roupas e sapatos'], correct:1, explanation:'Com bronze faziam capacetes para proteger a cabeça, lanças para caçar e machados para cortar!'},
+  {type:'multiple', question:'Qual foi o último metal a ser usado na Pré-História?', options:['Cobre','Bronze','Ouro','Ferro'], correct:3, explanation:'O ferro foi o último metal porque precisava de temperaturas altíssimas para derreter, muito difícil de alcançar na época!'},
+  {type:'multiple', question:'Por que o ferro demorou mais para ser utilizado?', options:['Era muito raro na natureza','Precisava de temperaturas muito altas para derreter, que os fornos antigos não conseguiam','Era muito pesado para carregar','Tinha gosto ruim para os animais'], correct:1, explanation:'O ferro derrete só em temperaturas muito altas — os fornos antigos não conseguiam essa temperatura por muito tempo!'},
+  {type:'multiple', question:'Há quantos anos existem evidências de objetos de ferro?', options:['Há mais de 3 mil anos','Há 500 anos','Há 10 mil anos','Há 50 anos'], correct:0, explanation:'Existem jarros e objetos de ferro com mais de 3 mil anos de idade!'},
+  {type:'multiple', question:'Que ferramentas agrícolas foram feitas com ferro?', options:['Redes de pesca e vasos','Arado e enxada','Capacetes e espadas','Fôrmas e moldes'], correct:1, explanation:'Com ferro fizeram o arado para abrir a terra para plantar e a enxada para trabalhar no campo!'},
+  {type:'multiple', question:'Como o uso do ferro impactou a agricultura?', options:['Não mudou nada','Piorou a agricultura','Melhorou a agricultura e permitiu desmatar florestas para plantar mais','Fez as plantas murcharem'], correct:2, explanation:'Com ferramentas de ferro mais resistentes, puderam trabalhar melhor a terra e até desmatar florestas para ampliar as plantações!'},
+  {type:'multiple', question:'O que o avanço dos metais intensificou entre os grupos humanos?', options:['A amizade e cooperação','As festas e celebrações','As disputas por terras férteis e pastos, gerando conflitos','A construção de templos'], correct:2, explanation:'Com mais poder para cultivar e criar animais, os grupos passaram a brigar mais por terras boas para plantar e criar animais!'},
+
+  // Evidências arqueológicas
+  {type:'multiple', question:'Em que local foram encontradas escavações arqueológicas em 2024 relacionadas ao Neolítico?', options:['Egito, nas pirâmides','Cavernas de lava na Arábia Saudita','Florestas do Brasil','Ilhas do Pacífico'], correct:1, explanation:'Em 2024, arqueólogos encontraram importantes evidências do Neolítico em cavernas de lava na Arábia Saudita!'},
+  {type:'multiple', question:'O que as pinturas rupestres encontradas na Arábia Saudita mostram?', options:['Peixes, polvos e baleias','Árvores, flores e pássaros','Bois, ovelhas, cabras e cães','Montanhas, vulcões e rios'], correct:2, explanation:'As pinturas mostram animais domésticos como bois, ovelhas, cabras e cães — indicando que os humanos já os criavam!'},
+  {type:'multiple', question:'O que os restos de fauna encontrados nas escavações indicam sobre o ambiente?', options:['Que era um deserto totalmente seco','Que os animais pastavam em arbustos e gramíneas','Que era um oceano profundo','Que havia dinossauros por lá'], correct:1, explanation:'Os ossos de animais encontrados mostram que eles se alimentavam de arbustos e gramíneas, indicando vegetação abundante!'},
+  {type:'multiple', question:'O que as evidências arqueológicas do Neolítico mostram sobre a alimentação?', options:['Que comiam só carne de mamute','Que eram vegetarianos completos','Que tinha boa proteína e aumento do consumo de plantas','Que comiam somente peixe'], correct:2, explanation:'As evidências mostram uma dieta rica em proteína animal, mas com crescente consumo de plantas cultivadas!'},
+
+  // Geral
+  {type:'multiple', question:'Qual é o período mais longo da Pré-História?', options:['Neolítico','Idade do Bronze','Paleolítico','Idade do Ferro'], correct:2, explanation:'O Paleolítico foi o período mais longo — durou de 2,5 milhões até 10 mil anos atrás, muito mais que os outros!'},
+  {type:'multiple', question:'Em quantos períodos a Idade dos Metais é dividida?', options:['2 períodos','3 períodos','4 períodos','5 períodos'], correct:1, explanation:'A Idade dos Metais é dividida em 3 períodos: Cobre, Bronze e Ferro!'},
+  {type:'multiple', question:'Qual era o peso aproximado do bisão-da-estepe?', options:['100 kg','500 kg','1.000 kg','5.000 kg'], correct:2, explanation:'O bisão-da-estepe pesava cerca de 1.000 quilogramas — tão pesado quanto um carro pequeno!'},
+  {type:'multiple', question:'O que significa ser "sedentário" para os humanos pré-históricos?', options:['Ser muito preguiçoso','Passar o dia dormindo','Fixar moradia em um só lugar, sem se deslocar','Andar muito devagar'], correct:2, explanation:'Sedentário significa ficar parado em um mesmo lugar — o oposto de nômade, que muda de lugar frequentemente!'},
+  {type:'multiple', question:'O que é uma "liga metálica"?', options:['Uma aliança entre tribos','Uma mistura de dois ou mais metais','Um tipo de ferramenta de ferro','Um documento de paz'], correct:1, explanation:'Uma liga metálica é a mistura de dois metais — como o bronze, que é cobre + estanho!'},
+  {type:'multiple', question:'Qual dos itens abaixo NÃO era cultivado no Neolítico, segundo o conteúdo estudado?', options:['Trigo','Cevada','Milho','Ervilha'], correct:2, explanation:'O milho não é citado como cultivo do Neolítico no capítulo. Os cultivos mencionados são trigo, cevada, ervilha e arroz!'},
+
+  // ===== VERDADEIRO OU FALSO (30) =====
+
+  {type:'truefalse', question:'A desidratação remove a água do alimento para conservá-lo por mais tempo.', correct:true, explanation:'Verdade! Tirando a água, os micro-organismos não conseguem se multiplicar e o alimento dura mais!'},
+  {type:'truefalse', question:'A uva-passa é um exemplo de alimento conservado por congelamento.', correct:false, explanation:'Falso! A uva-passa é conservada por desidratação — a água é retirada dela. O congelamento usa o frio!'},
+  {type:'truefalse', question:'O Paleolítico é o período mais longo da Pré-História.', correct:true, explanation:'Verdade! O Paleolítico durou de 2,5 milhões até 10 mil anos atrás — muito mais tempo que qualquer outro período!'},
+  {type:'truefalse', question:'Os hominídeos do Paleolítico viviam em grandes cidades planejadas.', correct:false, explanation:'Falso! Eles viviam em pequenos grupos nômades, sem cidades. Moravam em cavernas, tendas e cabanas.'},
+  {type:'truefalse', question:'No Paleolítico, os hominídeos faziam ferramentas de pedra lascada, ossos e madeira.', correct:true, explanation:'Verdade! Esses três materiais eram os principais para fazer ferramentas no Paleolítico.'},
+  {type:'truefalse', question:'O fogo foi descoberto pelos humanos pela primeira vez há 100 anos.', correct:false, explanation:'Falso! O fogo era usado há mais de 1,8 milhão de anos — muito antes de qualquer civilização!'},
+  {type:'truefalse', question:'Os hominídeos aprenderam a fazer fogo esfregando pedras ou gravetos.', correct:true, explanation:'Verdade! A fricção entre pedras ou gravetos produzia calor e faíscas para acender o fogo!'},
+  {type:'truefalse', question:'O fogo servia apenas para cozinhar alimentos — não tinha outras utilidades.', correct:false, explanation:'Falso! O fogo servia para aquecer, cozinhar, proteger e iluminar — muitas funções importantes!'},
+  {type:'truefalse', question:'Os hominídeos do Paleolítico eram nômades porque mudavam de lugar quando os recursos acabavam.', correct:true, explanation:'Verdade! Quando animais, plantas e água de um lugar escasseavam, eles se mudavam para outro!'},
+  {type:'truefalse', question:'Os mamutes eram descendentes dos elefantes modernos.', correct:false, explanation:'Falso! É o contrário: os elefantes modernos são descendentes dos mamutes!'},
+  {type:'truefalse', question:'Os mamutes mediam cerca de 5 metros de altura e pesavam 6 mil kg.', correct:true, explanation:'Verdade! Os mamutes eram enormes — 5 metros de altura e até 6 mil quilogramas!'},
+  {type:'truefalse', question:'Os mamutes se extinguiram há aproximadamente 4 mil anos.', correct:true, explanation:'Verdade! Os últimos mamutes desapareceram há cerca de 4 mil anos.'},
+  {type:'truefalse', question:'As pinturas rupestres eram pinturas feitas em telas de madeira e vendidas em mercados.', correct:false, explanation:'Falso! Pinturas rupestres são desenhos feitos diretamente nas paredes de pedras e cavernas!'},
+  {type:'truefalse', question:'A glaciação foi um período de aquecimento extremo do planeta.', correct:false, explanation:'Falso! A glaciação foi um período de RESFRIAMENTO — o planeta ficou muito frio e o gelo cobriu grandes áreas!'},
+  {type:'truefalse', question:'Durante a glaciação, grupos humanos migraram para regiões mais quentes.', correct:true, explanation:'Verdade! Para sobreviver ao frio extremo, os grupos buscaram regiões de clima mais ameno!'},
+  {type:'truefalse', question:'A pele escura é uma adaptação ao clima frio e com pouca luz solar.', correct:false, explanation:'Falso! A pele escura é adaptada para regiões quentes e ensolaradas — protege contra o sol forte!'},
+  {type:'truefalse', question:'A diversidade física dos seres humanos hoje é resultado de adaptações passadas de geração em geração.', correct:true, explanation:'Verdade! Cada característica física foi uma adaptação ao ambiente que foi sendo transmitida para os filhos!'},
+  {type:'truefalse', question:'A Revolução Agrícola aconteceu no início do período Paleolítico.', correct:false, explanation:'Falso! A Revolução Agrícola marcou o início do Neolítico, há 10 mil anos — o FIM do Paleolítico!'},
+  {type:'truefalse', question:'Os humanos perceberam que sementes caídas no solo cresciam e então começaram a plantar de propósito.', correct:true, explanation:'Verdade! Essa observação da natureza foi o ponto de partida para a invenção da agricultura!'},
+  {type:'truefalse', question:'No Neolítico, os humanos começaram a cultivar trigo, cevada, ervilha e arroz.', correct:true, explanation:'Verdade! Esses são alguns dos primeiros cultivos da história da humanidade!'},
+  {type:'truefalse', question:'Com a agricultura, os humanos continuaram sendo nômades, pois ainda precisavam se deslocar.', correct:false, explanation:'Falso! A agricultura tornou os humanos sedentários — com plantações para cuidar, precisavam ficar no mesmo lugar!'},
+  {type:'truefalse', question:'O cobre foi o primeiro metal usado pelos humanos.', correct:true, explanation:'Verdade! O cobre foi o primeiro metal a ser trabalhado — moldado por batidas ou por fusão em fôrmas!'},
+  {type:'truefalse', question:'O bronze é mais resistente que o cobre.', correct:true, explanation:'Verdade! A mistura de cobre com estanho resulta no bronze, muito mais resistente que o cobre puro!'},
+  {type:'truefalse', question:'O ferro foi o primeiro metal a ser usado na Pré-História.', correct:false, explanation:'Falso! O ferro foi o ÚLTIMO metal a ser usado, porque precisava de temperaturas muito altas para ser trabalhado!'},
+  {type:'truefalse', question:'O uso do ferro melhorou a agricultura e permitiu desmatar florestas para plantar mais.', correct:true, explanation:'Verdade! Ferramentas de ferro mais resistentes permitiram trabalhar mais terra e derrubar florestas!'},
+  {type:'truefalse', question:'O avanço dos metais eliminou todos os conflitos entre os grupos humanos.', correct:false, explanation:'Falso! O avanço dos metais intensificou os conflitos, pois os grupos passaram a disputar mais terras férteis!'},
+  {type:'truefalse', question:'Em 2024 foram encontradas escavações em cavernas de lava na Arábia Saudita com evidências do Neolítico.', correct:true, explanation:'Verdade! Essa descoberta recente trouxe informações importantes sobre como viviam os humanos do Neolítico!'},
+  {type:'truefalse', question:'As pinturas rupestres encontradas na Arábia Saudita mostram animais como bois, ovelhas, cabras e cães.', correct:true, explanation:'Verdade! Esses animais domésticos nas pinturas mostram que já eram criados pelos humanos da época!'},
+  {type:'truefalse', question:'O bisão-da-estepe tinha aproximadamente 2 metros de altura e pesava cerca de 1.000 kg.', correct:true, explanation:'Verdade! Era um animal enorme, muito maior e mais pesado que os bisões que existem hoje!'},
+  {type:'truefalse', question:'A sedentarização dos humanos começou exatamente ao mesmo tempo em todos os lugares do mundo.', correct:false, explanation:'Falso! A sedentarização começou há 10 mil anos, mas cada grupo fez isso no seu próprio tempo, em épocas diferentes!'},
+
+  // ===== COMPLETAR LACUNA (30) =====
+
+  {type:'fillinblank', question:'A ___ é uma técnica de conservação que remove a água do alimento para que ele dure mais tempo.', answer:'desidratação', explanation:'Desidratação = retirada da água. Sem água, o alimento se conserva por muito mais tempo!'},
+  {type:'fillinblank', question:'A uva-passa é um exemplo de alimento conservado pela ___.', answer:'desidratação', explanation:'A uva vira uva-passa quando perde a água — isso é desidratação!'},
+  {type:'fillinblank', question:'O ___ conserva alimentos diminuindo a temperatura e congelando a água presente neles.', answer:'congelamento', explanation:'O frio intenso do congelamento para o crescimento de bactérias e mantém o alimento fresco por mais tempo!'},
+  {type:'fillinblank', question:'O Período Paleolítico também é chamado de Idade da Pedra ___.', answer:'Lascada', explanation:'Paleolítico significa Pedra Lascada — as ferramentas eram feitas quebrando e lascando pedras!'},
+  {type:'fillinblank', question:'Os grupos de hominídeos que caçavam, pescavam e coletavam plantas eram chamados ___.', answer:'caçadores-coletores', explanation:'Eles não plantavam — dependiam da caça, pesca e coleta de frutos e plantas silvestres!'},
+  {type:'fillinblank', question:'No Paleolítico, as ferramentas eram feitas de pedra lascada, ___ e madeira.', answer:'ossos', explanation:'Pedra, ossos e madeira eram os três materiais mais usados para fazer ferramentas no Paleolítico!'},
+  {type:'fillinblank', question:'O fogo era usado pelos hominídeos há mais de ___ de anos.', answer:'1,8 milhão', explanation:'O uso do fogo é um dos hábitos mais antigos dos hominídeos — começa há mais de 1,8 milhão de anos!'},
+  {type:'fillinblank', question:'Os hominídeos aprenderam a produzir fogo esfregando pedras ou ___.', answer:'gravetos', explanation:'A fricção (atrito) entre pedras ou gravetos gera calor suficiente para acender uma faísca e iniciar o fogo!'},
+  {type:'fillinblank', question:'Os hominídeos do Paleolítico eram ___, pois mudavam de lugar quando os recursos acabavam.', answer:'nômades', explanation:'Nômade é quem não tem moradia fixa — se muda conforme a disponibilidade de recursos!'},
+  {type:'fillinblank', question:'Os mamutes eram os ancestrais dos ___ modernos.', answer:'elefantes', explanation:'Os elefantes de hoje são parentes dos mamutes extintos — muito parecidos, mas de tamanhos diferentes!'},
+  {type:'fillinblank', question:'Os mamutes se extinguiram há aproximadamente ___ mil anos.', answer:'4', explanation:'Os últimos mamutes desapareceram da Terra há cerca de 4 mil anos!'},
+  {type:'fillinblank', question:'As ___ são registros deixados pelos hominídeos nas paredes de pedras e cavernas.', answer:'pinturas rupestres', explanation:'Rupestre vem do latim "rupes" = rocha. Pinturas rupestres = pinturas na rocha!'},
+  {type:'fillinblank', question:'A ___ foi um período em que o planeta ficou muito frio e camadas de gelo cobriam continentes.', answer:'glaciação', explanation:'Durante a glaciação, enormes camadas de gelo cobriam grandes partes da Terra!'},
+  {type:'fillinblank', question:'A pele ___ é uma adaptação melhor para regiões quentes e muito ensolaradas.', answer:'escura', explanation:'A melanina (pigmento que escurece a pele) protege contra os raios UV do sol forte!'},
+  {type:'fillinblank', question:'A Revolução ___ marcou a grande mudança no modo de vida com o início da agricultura.', answer:'Agrícola', explanation:'A Revolução Agrícola (ou Neolítica) foi quando os humanos passaram de nômades a agricultores sedentários!'},
+  {type:'fillinblank', question:'Os humanos perceberam que sementes caídas no ___ cresciam e então começaram a plantar.', answer:'solo', explanation:'Essa observação simples mudou completamente a história da humanidade!'},
+  {type:'fillinblank', question:'No Neolítico, os humanos fixaram moradia perto de ___ porque a umidade favorecia o crescimento das plantas.', answer:'rios', explanation:'A beira dos rios tinha solo fértil e água disponível — perfeito para a agricultura!'},
+  {type:'fillinblank', question:'No Neolítico, os humanos passaram a cultivar trigo, ___, ervilha e arroz.', answer:'cevada', explanation:'Trigo, cevada, ervilha e arroz foram alguns dos primeiros alimentos cultivados pelos seres humanos!'},
+  {type:'fillinblank', question:'Com a agricultura, os humanos deixaram de ser nômades e se tornaram ___.', answer:'sedentários', explanation:'Sedentário = quem fica no mesmo lugar. Com plantações e animais, não precisavam mais se mudar!'},
+  {type:'fillinblank', question:'O ___ foi o primeiro metal usado pelos humanos, há mais de 6 mil anos.', answer:'cobre', explanation:'O cobre foi a primeira grande descoberta metalúrgica — podia ser trabalhado por batidas ou fusão!'},
+  {type:'fillinblank', question:'O bronze é uma mistura de cobre com ___.', answer:'estanho', explanation:'Cobre + estanho = bronze! Essa mistura (liga metálica) é muito mais resistente que o cobre puro!'},
+  {type:'fillinblank', question:'O bronze era mais ___ que o cobre, por isso era melhor para fazer armas e ferramentas.', answer:'resistente', explanation:'A mistura com estanho deixa o metal mais duro e resistente — ideal para capacetes, lanças e machados!'},
+  {type:'fillinblank', question:'O ___ foi o último metal a ser usado na Pré-História por precisar de temperaturas muito altas.', answer:'ferro', explanation:'O ferro tem ponto de fusão muito alto — os fornos antigos tinham dificuldade de atingir essa temperatura!'},
+  {type:'fillinblank', question:'Com o ferro, os humanos criaram ferramentas agrícolas como o arado e a ___.', answer:'enxada', explanation:'O arado abria sulcos na terra e a enxada ajudava no cultivo — ambos feitos de ferro, muito mais duráveis!'},
+  {type:'fillinblank', question:'O avanço dos metais intensificou as disputas por terras ___ e pastos entre os grupos.', answer:'férteis', explanation:'Terras férteis = terras boas para plantar. Com mais capacidade agrícola, os grupos disputavam essas terras!'},
+  {type:'fillinblank', question:'Em 2024, foram encontradas escavações em cavernas de ___ na Arábia Saudita.', answer:'lava', explanation:'As cavernas de lava são formadas por atividade vulcânica e serviram como abrigo e espaço de registro para os humanos do Neolítico!'},
+  {type:'fillinblank', question:'As pinturas rupestres encontradas na Arábia Saudita mostram animais como bois, ovelhas, cabras e ___.', answer:'cães', explanation:'A presença de cães nas pinturas indica que já eram animais domésticos naquele período!'},
+  {type:'fillinblank', question:'O Período Paleolítico começou há ___ e terminou há 10 mil anos.', answer:'2,5 milhões de anos', explanation:'O Paleolítico durou um tempo incrível — de 2,5 milhões de anos atrás até 10 mil anos atrás!'},
+  {type:'fillinblank', question:'No Neolítico, os humanos também passaram a criar animais como porcos, ___ e galinhas.', answer:'ovelhas', explanation:'A criação de animais deu aos humanos acesso constante a carne, leite, lã e ovos!'},
+  {type:'fillinblank', question:'As características físicas passadas de geração em geração resultaram na ___ física humana atual.', answer:'diversidade', explanation:'Cada grupo se adaptou ao seu ambiente e essas adaptações foram herdadas pelos filhos — criando a diversidade que vemos hoje!'}
+];
+
+// ============================================================
+//  VARIÁVEIS DE ESTADO
+// ============================================================
+let questoesSelecionadas = [];
+let indiceAtual = 0;
+let respostas = {}; // { indice: { respondeu, acertou, valor } }
+let timerInterval = null;
+let tempoRestante = 3600;
+
+// ============================================================
+//  FISHER-YATES SHUFFLE
+// ============================================================
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// ============================================================
+//  INICIAR QUIZ
+// ============================================================
+function iniciarQuiz() {
+  questoesSelecionadas = shuffle(banco).slice(0, 30);
+  indiceAtual = 0;
+  respostas = {};
+  tempoRestante = 3600;
+
+  document.getElementById('tela-inicio').style.display = 'none';
+  document.getElementById('tela-resultado').style.display = 'none';
+  document.getElementById('tela-quiz').style.display = 'block';
+
+  iniciarTimer();
+  renderQuestao();
+}
+
+// ============================================================
+//  TIMER
+// ============================================================
+function iniciarTimer() {
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    tempoRestante--;
+    atualizarTimer();
+    if (tempoRestante <= 0) {
+      clearInterval(timerInterval);
+      mostrarResultado();
+    }
+  }, 1000);
+}
+
+function atualizarTimer() {
+  const min = Math.floor(tempoRestante / 60).toString().padStart(2, '0');
+  const seg = (tempoRestante % 60).toString().padStart(2, '0');
+  const el = document.getElementById('timer');
+  el.textContent = min + ':' + seg;
+  el.className = 'timer';
+  if (tempoRestante <= 120) el.classList.add('perigo');
+  else if (tempoRestante <= 600) el.classList.add('aviso');
+}
+
+// ============================================================
+//  RENDERIZAR QUESTÃO
+// ============================================================
+function renderQuestao() {
+  const q = questoesSelecionadas[indiceAtual];
+  const total = questoesSelecionadas.length;
+  const respondidas = Object.keys(respostas).length;
+
+  // Progresso
+  document.getElementById('progresso-texto').textContent = respondidas + ' / ' + total;
+  document.getElementById('barra-progresso').style.width = ((respondidas / total) * 100) + '%';
+
+  // Número e tipo
+  const badges = { multiple:'Múltipla Escolha', truefalse:'Verdadeiro ou Falso', fillinblank:'Completar a Lacuna' };
+  const badgeClass = { multiple:'badge-multiple', truefalse:'badge-truefalse', fillinblank:'badge-fillinblank' };
+  document.getElementById('numero-questao').innerHTML =
+    'Questão ' + (indiceAtual + 1) + ' de ' + total +
+    ' <span class="tipo-badge ' + badgeClass[q.type] + '">' + badges[q.type] + '</span>';
+
+  // Texto
+  document.getElementById('texto-questao').textContent = q.question;
+
+  // Área de resposta
+  const area = document.getElementById('area-resposta');
+  area.innerHTML = '';
+
+  if (q.type === 'multiple') renderMultiple(q, area);
+  else if (q.type === 'truefalse') renderTrueFalse(q, area);
+  else renderFillInBlank(q, area);
+
+  // Feedback
+  const fb = document.getElementById('feedback');
+  fb.style.display = 'none';
+  fb.className = 'feedback';
+
+  // Restaurar resposta anterior
+  if (respostas[indiceAtual] !== undefined) {
+    restoreAnswer(q, area, fb);
+    habilitarProximo(true);
+  } else {
+    habilitarProximo(false);
+  }
+
+  // Botão anterior
+  document.getElementById('btn-anterior').disabled = (indiceAtual === 0);
+
+  // Card sem animação inicial
+  document.getElementById('card-questao').classList.remove('acertou');
+}
+
+// ============================================================
+//  MÚLTIPLA ESCOLHA
+// ============================================================
+function renderMultiple(q, area) {
+  const div = document.createElement('div');
+  div.className = 'opcoes';
+  const letras = ['A', 'B', 'C', 'D'];
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'opcao-btn';
+    btn.innerHTML = '<span class="letra-opcao">' + letras[i] + '</span> ' + opt;
+    btn.dataset.idx = i;
+    btn.onclick = () => responderMultiple(q, i, div);
+    div.appendChild(btn);
+  });
+  area.appendChild(div);
+}
+
+function responderMultiple(q, escolhido, div) {
+  if (respostas[indiceAtual] !== undefined) return;
+  const acertou = escolhido === q.correct;
+  respostas[indiceAtual] = { respondeu: true, acertou, valor: escolhido };
+
+  const botoes = div.querySelectorAll('.opcao-btn');
+  botoes.forEach((btn, i) => {
+    btn.disabled = true;
+    if (i === q.correct) btn.classList.add('correta');
+    else if (i === escolhido) btn.classList.add('selecionada-errada');
+    else btn.classList.add('errada');
+  });
+
+  mostrarFeedback(acertou, q.explanation, acertou ? escolhido : q.correct);
+  habilitarProximo(true);
+  atualizarProgresso();
+}
+
+// ============================================================
+//  VERDADEIRO OU FALSO
+// ============================================================
+function renderTrueFalse(q, area) {
+  const div = document.createElement('div');
+  div.className = 'vf-container';
+
+  const btnV = document.createElement('button');
+  btnV.className = 'vf-btn verdadeiro-btn';
+  btnV.textContent = '✅ Verdadeiro';
+  btnV.onclick = () => responderVF(q, true, div);
+
+  const btnF = document.createElement('button');
+  btnF.className = 'vf-btn falso-btn';
+  btnF.textContent = '❌ Falso';
+  btnF.onclick = () => responderVF(q, false, div);
+
+  div.appendChild(btnV);
+  div.appendChild(btnF);
+  area.appendChild(div);
+}
+
+function responderVF(q, escolhido, div) {
+  if (respostas[indiceAtual] !== undefined) return;
+  const acertou = escolhido === q.correct;
+  respostas[indiceAtual] = { respondeu: true, acertou, valor: escolhido };
+
+  const btns = div.querySelectorAll('.vf-btn');
+  btns.forEach(btn => {
+    btn.disabled = true;
+    const eVerdadeiro = btn.classList.contains('verdadeiro-btn');
+    if (eVerdadeiro === q.correct) btn.classList.add('correta');
+    else if (eVerdadeiro === escolhido) btn.classList.add('errada');
+  });
+
+  mostrarFeedback(acertou, q.explanation);
+  habilitarProximo(true);
+  atualizarProgresso();
+}
+
+// ============================================================
+//  COMPLETAR LACUNA
+// ============================================================
+function renderFillInBlank(q, area) {
+  const div = document.createElement('div');
+  div.className = 'fillin-container';
+
+  const input = document.createElement('input');
+  input.type = 'text';
+  input.className = 'fillin-input';
+  input.placeholder = 'Digite sua resposta aqui...';
+  input.id = 'fillin-input-' + indiceAtual;
+
+  const btn = document.createElement('button');
+  btn.className = 'btn-confirmar';
+  btn.textContent = '✔ Confirmar';
+  btn.onclick = () => responderFillIn(q, input, btn);
+
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') btn.click();
+  });
+
+  div.appendChild(input);
+  div.appendChild(btn);
+  area.appendChild(div);
+}
+
+function normalizar(str) {
+  return str.toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9,.\s]/g, '')
+    .trim();
+}
+
+function responderFillIn(q, input, btn) {
+  if (respostas[indiceAtual] !== undefined) return;
+  const digitado = input.value.trim();
+  if (!digitado) return;
+
+  const aceitaveis = q.answer.split('|').map(s => normalizar(s));
+  const acertou = aceitaveis.some(a => normalizar(digitado) === a);
+
+  respostas[indiceAtual] = { respondeu: true, acertou, valor: digitado };
+
+  input.disabled = true;
+  btn.disabled = true;
+  input.classList.add(acertou ? 'correta' : 'errada');
+  if (!acertou) {
+    const gabarito = document.createElement('div');
+    gabarito.style.cssText = 'font-size:0.9em; color:#5a3e00; margin-top:6px;';
+    gabarito.innerHTML = '✏️ Resposta correta: <strong>' + q.answer + '</strong>';
+    input.parentNode.appendChild(gabarito);
+  }
+
+  mostrarFeedback(acertou, q.explanation);
+  habilitarProximo(true);
+  atualizarProgresso();
+}
+
+// ============================================================
+//  FEEDBACK
+// ============================================================
+function mostrarFeedback(acertou, explicacao) {
+  const fb = document.getElementById('feedback');
+  fb.style.display = 'block';
+  fb.className = 'feedback ' + (acertou ? 'acerto' : 'erro');
+  if (acertou) {
+    fb.innerHTML = '🏹 <strong>Correto!</strong> ' + explicacao;
+    document.getElementById('card-questao').classList.add('acertou');
+  } else {
+    fb.innerHTML = '🪨 <strong>Quase!</strong> ' + explicacao;
+  }
+}
+
+// ============================================================
+//  RESTAURAR RESPOSTA (NAVEGAR PARA TRÁS)
+// ============================================================
+function restoreAnswer(q, area, fb) {
+  const r = respostas[indiceAtual];
+  if (!r) return;
+
+  if (q.type === 'multiple') {
+    const div = area.querySelector('.opcoes');
+    const botoes = div.querySelectorAll('.opcao-btn');
+    botoes.forEach((btn, i) => {
+      btn.disabled = true;
+      if (i === q.correct) btn.classList.add('correta');
+      else if (i === r.valor) btn.classList.add('selecionada-errada');
+      else btn.classList.add('errada');
+    });
+  } else if (q.type === 'truefalse') {
+    const div = area.querySelector('.vf-container');
+    const btns = div.querySelectorAll('.vf-btn');
+    btns.forEach(btn => {
+      btn.disabled = true;
+      const eVerdadeiro = btn.classList.contains('verdadeiro-btn');
+      if (eVerdadeiro === q.correct) btn.classList.add('correta');
+      else if (eVerdadeiro === r.valor) btn.classList.add('errada');
+    });
+  } else {
+    const input = area.querySelector('.fillin-input');
+    const btn = area.querySelector('.btn-confirmar');
+    input.value = r.valor;
+    input.disabled = true;
+    btn.disabled = true;
+    input.classList.add(r.acertou ? 'correta' : 'errada');
+    if (!r.acertou) {
+      const gabarito = document.createElement('div');
+      gabarito.style.cssText = 'font-size:0.9em; color:#5a3e00; margin-top:6px;';
+      gabarito.innerHTML = '✏️ Resposta correta: <strong>' + q.answer + '</strong>';
+      input.parentNode.appendChild(gabarito);
+    }
+  }
+
+  fb.style.display = 'block';
+  fb.className = 'feedback ' + (r.acertou ? 'acerto' : 'erro');
+  fb.innerHTML = r.acertou
+    ? '🏹 <strong>Correto!</strong> ' + q.explanation
+    : '🪨 <strong>Quase!</strong> ' + q.explanation;
+}
+
+// ============================================================
+//  NAVEGAÇÃO
+// ============================================================
+function navegarQuestao(dir) {
+  const novoIdx = indiceAtual + dir;
+  if (novoIdx < 0 || novoIdx >= questoesSelecionadas.length) {
+    if (dir > 0) { mostrarResultado(); return; }
+    return;
+  }
+  indiceAtual = novoIdx;
+
+  // Última questão respondida → vai para resultado
+  if (dir > 0 && indiceAtual === questoesSelecionadas.length) {
+    mostrarResultado(); return;
+  }
+
+  renderQuestao();
+}
+
+function habilitarProximo(habilitar) {
+  const btn = document.getElementById('btn-proximo');
+  btn.disabled = !habilitar;
+  btn.style.pointerEvents = habilitar ? 'auto' : 'none';
+  const eUltima = indiceAtual === questoesSelecionadas.length - 1;
+  btn.textContent = (habilitar && eUltima && respostas[indiceAtual] !== undefined) ? 'Ver Resultado 🏁' : 'Próxima ▶';
+}
+
+function atualizarProgresso() {
+  const respondidas = Object.keys(respostas).length;
+  document.getElementById('progresso-texto').textContent = respondidas + ' / ' + questoesSelecionadas.length;
+  document.getElementById('barra-progresso').style.width = ((respondidas / questoesSelecionadas.length) * 100) + '%';
+}
+
+// ============================================================
+//  RESULTADO
+// ============================================================
+function mostrarResultado() {
+  clearInterval(timerInterval);
+
+  const acertos = Object.values(respostas).filter(r => r.acertou).length;
+  const total = questoesSelecionadas.length;
+  const pct = Math.round((acertos / total) * 100);
+  const nota = parseFloat(((acertos / total) * 10).toFixed(1));
+
+  document.getElementById('tela-quiz').style.display = 'none';
+
+  const telaRes = document.getElementById('tela-resultado');
+  telaRes.style.display = 'flex';
+
+  document.getElementById('res-score').textContent = acertos + ' / ' + total;
+  document.getElementById('res-pct').textContent = pct + '% de aproveitamento';
+  document.getElementById('res-nota').textContent = nota.toFixed(1);
+
+  let emoji, titulo, estrelas, msgExtra;
+  const boxNota = document.getElementById('box-nota');
+
+  if (nota >= 9.0) {
+    emoji = '🏆'; titulo = 'Incrível Arqueólogo(a)!'; estrelas = '⭐⭐⭐⭐⭐';
+    msgExtra = 'Você domina a Pré-História! Sua nota ' + nota.toFixed(1) + ' mostra que você está pronto(a) para grandes descobertas!';
+    boxNota.className = 'box-nota verde';
+  } else if (nota >= 7.0) {
+    emoji = '🌟'; titulo = 'Muito Bem!'; estrelas = '⭐⭐⭐⭐';
+    msgExtra = 'Você conhece muito sobre nossos ancestrais! Com nota ' + nota.toFixed(1) + ', você está quase dominando tudo!';
+    boxNota.className = 'box-nota verde';
+  } else if (nota >= 5.0) {
+    emoji = '😊'; titulo = 'Bom Esforço!'; estrelas = '⭐⭐⭐';
+    msgExtra = 'Nota ' + nota.toFixed(1) + '! Revise mais um pouco e você vai arrasar na próxima!';
+    boxNota.className = 'box-nota amarelo';
+  } else if (nota >= 3.0) {
+    emoji = '📖'; titulo = 'Continue Tentando!'; estrelas = '⭐⭐';
+    msgExtra = 'Nota ' + nota.toFixed(1) + '. Releia o capítulo com atenção e tente de novo — você consegue!';
+    boxNota.className = 'box-nota vermelho';
+  } else {
+    emoji = '💡'; titulo = 'Vamos Estudar Mais!'; estrelas = '⭐';
+    msgExtra = 'Nota ' + nota.toFixed(1) + '. A Pré-História tem segredos incríveis esperando por você! Releia o capítulo e tente de novo!';
+    boxNota.className = 'box-nota vermelho';
+  }
+
+  document.getElementById('res-emoji').textContent = emoji;
+  document.getElementById('res-titulo').textContent = titulo;
+  document.getElementById('res-estrelas').textContent = estrelas;
+  document.getElementById('res-mensagem').textContent = '🔥 ' + msgExtra;
+}
+
+// ============================================================
+//  REINICIAR
+// ============================================================
+function reiniciar() {
+  document.getElementById('tela-resultado').style.display = 'none';
+  iniciarQuiz();
+}
+</script>
+</body>
+</html>
